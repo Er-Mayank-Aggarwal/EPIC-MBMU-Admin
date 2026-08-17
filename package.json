@@ -1,0 +1,13 @@
+{
+  "name": "epic-mbmu-admin",
+  "version": "1.2.0",
+  "description": "EPIC Command Hub & Admin Suite — MBM University",
+  "main": "index.html",
+  "scripts": {
+    "sync:admin": "node scripts/sync_admin_env.js",
+    "start": "npx serve ."
+  },
+  "devDependencies": {
+    "dotenv": "^16.4.5"
+  }
+}
