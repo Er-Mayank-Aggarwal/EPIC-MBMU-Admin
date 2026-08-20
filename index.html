@@ -872,6 +872,18 @@
             border: 1px solid rgba(245, 158, 11, 0.25);
         }
 
+        .badge-pill.cyan {
+            background: rgba(6, 182, 212, 0.12);
+            color: var(--accent-cyan, #06b6d4);
+            border: 1px solid rgba(6, 182, 212, 0.25);
+        }
+
+        .badge-pill.purple {
+            background: rgba(168, 85, 247, 0.12);
+            color: #a855f7;
+            border: 1px solid rgba(168, 85, 247, 0.25);
+        }
+
         .card-meta-list {
             font-size: 13px;
             color: var(--text-muted);
@@ -1300,7 +1312,7 @@
                 <div class="panel-toolbar">
                     <div class="search-bar-wrap">
                         <i class="fa-solid fa-magnifying-glass"></i>
-                        <input type="text" id="regSearchInput" placeholder="Search by name, branch, email, phone...">
+                        <input type="text" id="regSearchInput" placeholder="Search by name, branch, year, section, email, phone...">
                     </div>
                     <div class="toolbar-actions">
                         <button class="btn-toolbar primary" id="btnExportRegistrations"><i class="fa-solid fa-file-csv"></i> Export CSV</button>
@@ -1674,6 +1686,8 @@
                 return (item.name || '').toLowerCase().includes(q) ||
                        (item.email || '').toLowerCase().includes(q) ||
                        (item.branch || '').toLowerCase().includes(q) ||
+                       (item.year || '').toLowerCase().includes(q) ||
+                       (item.section || '').toLowerCase().includes(q) ||
                        (item.mobile || '').toLowerCase().includes(q);
             });
 
@@ -1691,8 +1705,10 @@
                             <div class="card-title">${escapeHtml(item.name || 'Anonymous')}</div>
                             <div class="card-date">${dateStr}</div>
                         </div>
-                        <div style="margin-bottom: 6px;">
+                        <div style="margin-bottom: 6px; display: flex; flex-wrap: wrap; gap: 4px;">
                             <span class="badge-pill indigo">${escapeHtml(item.branch || 'Branch N/A')}</span>
+                            ${item.year ? `<span class="badge-pill cyan">${escapeHtml(item.year)}</span>` : ''}
+                            ${item.section && item.section !== 'N/A' ? `<span class="badge-pill purple">Sec ${escapeHtml(item.section)}</span>` : ''}
                             <span class="badge-pill green">${escapeHtml(item.gender || 'N/A')}</span>
                             <span class="badge-pill amber">Coding: ${escapeHtml(item.codingExperience || 'No')}</span>
                         </div>
@@ -1736,7 +1752,7 @@
             const newState = !isCssDisabled;
             overviewPowerBtn.disabled = true;
             mainPowerBtn.disabled = true;
-
+ 
             const cleanUrl = currentDbUrl.replace(/\/+$/, '');
             try {
                 const res = await fetch(`${cleanUrl}/killswitch/cssDisabled.json`, {
@@ -1764,7 +1780,7 @@
                 alert("No registration records found to export.");
                 return;
             }
-            const headers = ["Name", "Gender", "Email", "Mobile", "Branch", "Coding Experience", "Experience Details", "Questions/Notes", "Submitted At"];
+            const headers = ["Name", "Gender", "Email", "Mobile", "Branch", "Year", "Section", "Coding Experience", "Experience Details", "Questions/Notes", "Submitted At"];
             const rows = keys.map(k => {
                 const item = registrationsData[k];
                 return [
@@ -1773,6 +1789,8 @@
                     `"${(item.email || '').replace(/"/g, '""')}"`,
                     `"${(item.mobile || '').replace(/"/g, '""')}"`,
                     `"${(item.branch || '').replace(/"/g, '""')}"`,
+                    `"${(item.year || '').replace(/"/g, '""')}"`,
+                    `"${(item.section || '').replace(/"/g, '""')}"`,
                     `"${(item.codingExperience || '').replace(/"/g, '""')}"`,
                     `"${(item.experienceDetail || '').replace(/"/g, '""')}"`,
                     `"${(item.question || '').replace(/"/g, '""')}"`,
